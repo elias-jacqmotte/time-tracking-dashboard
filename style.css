@@ -1,0 +1,355 @@
+/* ---------------------------- */
+/*             RESET            */
+/* ---------------------------- */
+
+/* https://piccalil.li/blog/a-modern-css-reset/ */
+
+/* Box sizing */
+/* Pseudo elements are also included since it is not automatically selected. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* Calculating widths & heights easier */
+}
+
+/* Reset margins */
+/* Can be used to battle "collapsing margins" */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure,
+picture {
+    margin: 0;
+}
+
+
+/* Design requires no bold to be used. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    font-weight: 400;
+}
+
+
+/* Make images easier to work with */
+img,
+picture {
+    max-width: 100%;
+    /* display: block; */
+    /* This element has been commented out, since the "hidden" attribute won't work when display block is enabled. */
+}
+
+/* Make forms elements easier to work with */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    /* Default: font properties are not inherited for these elements */
+}
+
+/* Remove animations for people who've turned them off */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ---------------------------- */
+/*      CUSTOM PROPERTIES       */
+/* ---------------------------- */
+:root {
+    transition-behavior: allow-discrete;
+    /* Allow for discrete rules to be animatable. Copy this to the location where it is used. This property is not inherited.*/
+    interpolate-size: allow-keywords;
+    /* Allows for animating to height auto */
+
+    /* Custom classes */
+    /* --- COLORS --- */
+    /* Primary */ /* Using the new notation */
+    --clr-purple-600: hsl(246 80 60);
+    --clr-orange-300: hsl(15 100 70); /* Work */
+    --clr-blue-300: hsl(195 74 62); /* Play */
+    --clr-pink-400: hsl(348 100 68); /* Study */
+    --clr-green-400: hsl(145 58 55); /*Exercise */
+    --clr-purple-700: hsl(264 64 52); /* Social */
+    --clr-yellow-300: hsl(43 84 65); /* Self-care */
+
+    /* Neutral */ /* Using the new notation */
+    --clr-navy-950: hsl(226 43 10);
+    --clr-navy-900: hsl(235 46 20);
+    --clr-purple-500: hsl(235 45 61);
+    --clr-navy-200: hsl(236 100 87);
+    --clr-white: hsl(0 100 100);
+
+    /* Font size */
+    --fs-title: 1.125rem;
+    --fs-h1: clamp(1.75rem, 4vw, 2.5rem);
+
+    /* Font */
+    --ff-Rubik: "Rubik", sans-serif;
+
+    /* Font weight */
+    --fw-300: 300;
+    --fw-400: 400;
+    --fw-500: 500;
+
+    /* Border radii */
+    --brr-def: 1rem;
+
+}
+
+/* ---------------------------- */
+/*       UTILITY CLASSES        */
+/* ---------------------------- */
+/* Cards styling */
+.cards {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Background cards */
+
+.full-container {
+    display: grid;
+    /* Make 3 rows: */
+    /* 1st row: contains background */
+    /* 2nd row: contains background + element */
+    /* 3rd row: contains element (to get rid of background creep) */
+    grid-template-rows: 40px 1fr 10px;
+}
+
+.full-container:hover {
+    cursor: pointer;
+    .card {
+        background-color: var(--clr-purple-500);
+    }
+}
+
+.card {
+    grid-row: 2 / -1;
+    grid-column: 1 / -1;
+    background-color: var(--clr-navy-900);
+    border-radius: var(--brr-def);
+    color: var(--clr-white);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+
+
+
+.full-container .before {
+    grid-row: 1 / 3;
+    grid-column: 1 / -1;
+    background-repeat: no-repeat;
+    background-position-x: 95%;
+    background-size: auto 40%;
+    /* Calculation is full size + 40px above the card, since we're 20 px from belowk, only 20 px are added. */
+    width: 100%;
+    z-index: -1;
+    border-radius: inherit;
+    border-radius: var(--brr-def);
+}
+
+.full-container .before.work {
+    background-color: var(--clr-orange-300);
+    background-image: url(./images/icon-work.svg);
+}
+
+.full-container .before.play {
+    background-color: var(--clr-blue-300);
+    background-image: url(./images/icon-play.svg);
+}
+
+.full-container .before.study {
+    background-color: var(--clr-pink-400);
+    background-image: url(./images/icon-study.svg);
+}
+
+.full-container .before.exercise {
+    background-color: var(--clr-green-400);
+    background-image: url(./images/icon-exercise.svg);
+}
+
+.full-container .before.social {
+    background-color: var(--clr-purple-700);
+    background-image: url(./images/icon-social.svg)
+}
+
+.full-container .before.self-care {
+    background-color: var(--clr-yellow-300);
+    background-image: url(./images/icon-self-care.svg);
+}
+
+.active {
+    color: var(--clr-white) !important;
+}
+
+/* ---------------------------- */
+/*        PAGE SPECIFICS        */
+/* ---------------------------- */
+body {
+    /* Dimensions */
+    padding-inline: 1rem;
+    min-height: 100vh;
+
+    /* Display method */
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 2rem;
+
+    /* Colors */
+    background-color: var(--clr-navy-950);
+    color: var(--clr-white);
+
+    /* font */
+    font-family: var(--ff-Rubik);
+    font-size: var(--fs-title);
+}
+
+main {
+    display: grid;
+    gap: 1rem;
+}
+
+header {
+    display: flex;
+    background-color: var(--clr-navy-900);
+    flex-direction: column;
+    border-radius: var(--brr-def);
+}
+
+.header-elem {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background-color: var(--clr-purple-600);
+    border-radius: inherit;
+    color: var(--clr-white);
+    padding: 2rem 1rem;
+}
+
+.header-elem p,
+.header-elem h1 {
+    font-weight: var(--fw-300);
+}
+
+.header-elem h1 {
+    font-size: var(--fs-h1);
+}
+
+
+.header-elem img {
+    border: 3px solid var(--clr-white);
+    border-radius: 50%;
+}
+
+.button-elem {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.button-elem button,
+.card div button {
+    background-color: transparent;
+    border: 0;
+    color: var(--clr-navy-200);
+}
+
+.button-elem button:hover,
+.button-elem button:focus-visible {
+    color: var(--clr-white);
+}
+
+.card div {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card h2 {
+    font-size: var(--fs-title);
+    font-weight: var(--fw-500);
+}
+
+.card div:last-child {
+    font-size: 0.75rem;
+    color: var(--clr-navy-200);
+}
+
+.total-hours {
+    font-size: clamp(1.5rem, 5vw, 4rem);
+    font-weight: var(--fw-300);
+    color: var(--clr-white);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: var(--clr-green-400);
+}
+
+footer a,
+footer a:visited {
+    text-decoration: none;
+    color: inherit;
+}
+
+footer a:hover,
+footer a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Media query */
+@media (width > 820px) {
+
+    main {
+        grid-template-columns: 1fr 3fr;
+        margin: auto;
+        width: 80%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, minmax(150px, 1fr));
+    }
+
+    /* Set flexbox in header */
+    .header-elem {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .button-elem {
+        flex-direction: column;
+        align-items: start;
+        gap: 1rem;
+    }
+
+    /* Set flexbox in cards */
+    .card div:last-child {
+        flex-direction: column;
+        align-items: start;
+    }
+}
+
